@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Eventos</title>
+<style>
+body { margin:0; font-family:Arial; background:#e2e8f0; }
+header { background:#1e293b; color:white; padding:25px; text-align:center; font-size:32px; }
+.container { padding:40px; max-width:1200px; margin:auto; }
+
+/* FIX: todas las tarjetas del mismo alto */
+.grid { 
+  display:grid; 
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); 
+  gap:30px; 
+}
+.card { 
+  background:white; 
+  border-radius:18px; 
+  padding:15px; 
+  box-shadow:0 5px 18px rgba(0,0,0,0.15); 
+  transition:0.2s; 
+  display:flex;
+  flex-direction:column;
+  height:420px;              /* altura uniforme */
+}
+.card img { 
+  width:100%; 
+  height:180px;              /* misma altura de imagen */
+  object-fit:cover;          /* evita imágenes chuecas */
+  border-radius:12px; 
+}
+.card:hover { transform:scale(1.03); }
+h3 { color:#0f172a; margin:10px 0 5px; }
+p { flex-grow:1; }
+.btn { background:#0f172a; padding:12px; color:white; text-decoration:none; border-radius:10px; display:inline-block; margin-top:10px; text-align:center; width:90%; }
+</style>
+</head>
+<body>
+<header>🎟️ Eventos Disponibles</header>
+
+<div class="container">
+<div class="grid">
+
+<div class="card">
+<img src="https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,w_1000/f_auto/crm/miamifl/IntercontinentalMiami-SalsaNights_92797F29-CD2D-30D3-0D052FC1029AAFC2_9a868278-dbab-3979-035359fa46c8e7e8.jpg">
+<h3>Noche de Salsa</h3>
+<p>Artistas latinos en vivo.</p>
+<a href="ventas.html" class="btn">Comprar</a>
+</div>
+
+<div class="card">
+<img src="https://th.bing.com/th/id/R.5debb5520926452f315266e0a9f29e3b?rik=SwKduZpwdB4ImQ&pid=ImgRaw&r=0">
+<h3>Stand Up Comedy</h3>
+<p>Show de humoristas reconocidos.</p>
+<a href="ventas.html" class="btn">Comprar</a>
+</div>
+
+<div class="card">
+<img src="https://mvt.com.mx/wp-content/uploads/2017/02/ORQUESTA-SINFONICA-MEXIQUENSE-2.jpg">
+<h3>Concierto Sinfónico</h3>
+<p>Una noche de música clásica.</p>
+<a href="ventas.html" class="btn">Comprar</a>
+</div>
+
+<div class="card">
+<img src="https://tse4.mm.bing.net/th/id/OIP.4gaFKkZxQKr0C4Xr42JtDwHaEK?pid=Api&P=0&h=180">
+<h3>Feria Gastronómica</h3>
+<p>Sabores internacionales.</p>
+<a href="ventas.html" class="btn">Comprar</a>
+</div>
+
+<div class="card">
+<img src="https://tse3.mm.bing.net/th/id/OIP.iNjT0ITsxfgCRZiTIY-7xwHaEK?pid=Api&P=0&h=180">
+<h3>Festival de Reggaetón</h3>
+<p>Los mejores artistas urbanos.</p>
+<a href="ventas.html" class="btn">Comprar</a>
+</div>
+
+<div class="card">
+<img src="https://assetsio.reedpopcdn.com/anime-expo-los-angeles-convention-explore-exhibit-hall.jpg?width=1920&height=1920&fit=bounds&quality=80&format=jpg&auto=webp">
+<h3>Expo Anime</h3>
+<p>Cosplay, tiendas y concursos.</p>
+<a href="ventas.html" class="btn">Comprar</a>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

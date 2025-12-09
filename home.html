@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inicio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+header {
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.profile-box {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-box img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #1e293b;
+}
+
+h2 {
+    margin-top: 10px;
+    color: #1e293b;
+}
+
+p {
+    font-size: 15px;
+    color: #444;
+}
+
+.btn {
+    display: block;
+    width: 95%;
+    padding: 14px;
+    margin-top: 12px;
+    background: #1e293b;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #0f172a;
+}
+</style>
+
+</head>
+<body>
+
+<header>🏠 Página Principal</header>
+
+<div class="container">
+
+    <div class="profile-box">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.exLShyIcCt9bTvzfMmwXjwHaHa?pid=Api&P=0&h=180" alt="Perfil">
+        <h2 id="username">Usuario</h2>
+        <p id="emailUser">correo@example.com</p>
+    </div>
+
+    <a href="eventos.html" class="btn">🎟️ Ir a Eventos</a>
+
+    <a href="#" class="btn" onclick="logout()">🚪 Cerrar Sesión</a>
+
+</div>
+
+<script>
+// Cargar usuario almacenado
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user) {
+    window.location.href = "login.html"; // Si no hay usuario vuelve al login
+}
+
+document.getElementById("username").textContent = user.name;
+document.getElementById("emailUser").textContent = user.email;
+
+function logout() {
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

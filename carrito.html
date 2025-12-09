@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carrito de Compras</title>
+<link rel="stylesheet" href="estilo.css">
+
+<script>
+function cargar(){
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+    let box = document.getElementById("lista");
+
+    let total = 0;
+    let html = "";
+
+    carrito.forEach(i=>{
+        html += `<p>• ${i.nombre} — S/ ${i.precio.toFixed(2)}</p>`;
+        total += i.precio;
+    });
+
+    box.innerHTML = html + `<h3>Total: S/ ${total.toFixed(2)}</h3>`;
+}
+
+function comprar(){
+    window.location = "compra.html";
+}
+</script>
+
+</head>
+
+<body onload="cargar()">
+
+<header>🛒 Carrito</header>
+
+<div class="container">
+<div class="card">
+<h2>Productos en tu carrito</h2>
+<div id="lista"></div>
+
+<br>
+<a class="btn" onclick="comprar()">Confirmar Compra</a>
+</div>
+</div>
+
+</body>
+</html>

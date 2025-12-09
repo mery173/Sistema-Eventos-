@@ -1,0 +1,77 @@
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Registro</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #ff6a00, #ee0979);
+}
+.container {
+background: #fff;
+padding: 30px;
+border-radius: 15px;
+width: 320px;
+box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+h2 {
+text-align: center;
+margin-bottom: 20px;
+color: #ee0979;
+}
+input {
+width: 100%;
+padding: 12px;
+margin: 8px 0;
+border-radius: 8px;
+border: 1px solid #bbb;
+}
+button {
+width: 100%;
+padding: 12px;
+background: #ee0979;
+color: #fff;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+margin-top: 10px;
+}
+button:hover { background: #b5055c; }
+a { display: block; text-align: center; margin-top: 10px; color: #ee0979; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Crear Cuenta</h2>
+<input id="name" type="text" placeholder="Nombre completo" />
+<input id="email" type="email" placeholder="Correo" />
+<input id="password" type="password" placeholder="Contraseña" />
+<button onclick="register()">Registrar</button>
+<a href="login.html">Volver al login</a>
+</div>
+</style>
+</head>
+
+<script>
+function register() {
+const user = {
+name: document.getElementById("name").value,
+email: document.getElementById("email").value,
+password: document.getElementById("password").value
+};
+
+
+localStorage.setItem("user", JSON.stringify(user));
+alert("Registro exitoso");
+window.location.href = "login.html";
+}
+</script>
+</body>
+</html>
+

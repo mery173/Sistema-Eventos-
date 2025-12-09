@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+height: 100vh;
+margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+background: linear-gradient(135deg, #4a00e0, #8e2de2);
+}
+.container {
+background: #fff;
+padding: 30px;
+border-radius: 15px;
+width: 320px;
+box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+h2 {
+text-align: center;
+margin-bottom: 20px;
+color: #4a00e0;
+}
+input {
+width: 100%;
+padding: 12px;
+margin: 8px 0;
+border-radius: 8px;
+border: 1px solid #bbb;
+}
+button {
+width: 100%;
+padding: 12px;
+background: #4a00e0;
+color: #fff;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+margin-top: 10px;
+}
+button:hover { background: #3400a8; }
+a { display: block; text-align: center; margin-top: 10px; color: #4a00e0; text-decoration: none; }
+</style>
+</head>
+<body>
+<body>
+<div class="container">
+<h2>Iniciar Sesión</h2>
+<input id="email" type="email" placeholder="Correo" />
+<input id="password" type="password" placeholder="Contraseña" />
+<button onclick="login()">Ingresar</button>
+<a href="registro.html">Crear cuenta</a>
+</div>
+
+
+<script>
+function login() {
+const email = document.getElementById("email").value;
+const pass = document.getElementById("password").value;
+
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+
+if (!user) return alert("No existe ninguna cuenta registrada");
+if (email === user.email && pass === user.password) {
+window.location.href = "home.html";
+} else {
+alert("Datos incorrectos");
+}
+}
+</script>
+</body>
+</html>

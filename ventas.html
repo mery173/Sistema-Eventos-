@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Venta de Boletos — Noche de Salsa</title>
+<style>
+  :root{
+    --bg:#eef2f8;
+    --card:#fff;
+    --accent:#0f172a;
+    --muted:#6b7280;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:Inter, Arial, sans-serif;
+    background:var(--bg);
+    color:#0b1220;
+  }
+  header{
+    background:linear-gradient(90deg,#112240 0%, #0f172a 100%);
+    color:white;
+    padding:22px 16px;
+    text-align:center;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:0.2px;
+  }
+
+  .wrap{max-width:1100px;margin:28px auto;padding:0 16px;}
+
+  .lead{display:flex;gap:18px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .lead h2{margin:0;font-size:20px}
+  .lead .cart-btn{
+    background:var(--card); border-radius:10px;padding:8px 12px; box-shadow:0 4px 12px rgba(15,23,42,0.08); display:flex;gap:10px;align-items:center;
+  }
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+
+  /* card */
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:14px;
+    box-shadow:0 8px 28px rgba(12,18,28,0.06);
+    display:flex;flex-direction:column;
+    min-height:420px; /* uniform height so buttons align */
+  }
+  .thumb{
+    width:100%;
+    height:170px;
+    border-radius:10px;
+    object-fit:cover;
+    background:#f0f3f7;
+  }
+  .card h3{margin:14px 0 8px;font-size:18px;}
+  .card p{margin:0;color:var(--muted);line-height:1.45}
+  .meta{margin-top:10px;color:#374151;font-weight:600}
+
+  /* push button to bottom */
+  .spacer{flex:1}
+
+  .btn{
+    display:block;
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:0;
+    background:var(--accent);
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:12px;
+    transition:transform .12s, box-shadow .12s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.secondary{background:#f3f4f6;color:#0f172a;border:1px solid #e6e9ee}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(15,23,42,0.06)}
+
+  /* carrito box */
+  #carritoBox{
+    margin-top:26px;
+    background:var(--card);
+    border-radius:10px;
+    padding:14px;
+    box-shadow:0 8px 22px rgba(12,18,28,0.06);
+  }
+  #carritoBox h4{margin:0 0 8px}
+  .cart-list p{margin:8px 0;padding:6px 6px;border-bottom:1px dashed #eef2f7}
+  .total{font-weight:700;margin-top:12px}
+
+  /* responsive tweaks */
+  @media(max-width:480px){
+    .lead{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+</style>
+</head>
+<body>
+<header>Noche de Salsa — Venta Oficial de Boletos</header>
+
+<div class="wrap">
+  <div class="lead">
+    <h2>Elige tu zona (precios en S/.)</h2>
+    <div class="cart-btn" id="miniCart">
+      🛒 <span id="miniCount">0</span> — Total: S/ <span id="miniTotal">0.00</span>
+    </div>
+  </div>
+
+  <div class="grid" id="cards">
+    <!-- Zona 1: Zona VIP -->
+    <div class="card" data-name="VIP — Mesa numerada" data-price="180">
+      <img class="thumb" src="https://tse4.mm.bing.net/th/id/OIP.7wbYYqrSpn2MJBS7Y2KAfgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="VIP Mesa numerada">
+      <h3>Zona VIP — Mesa numerada</h3>
+      <p>Ingreso preferencial, atención personalizada y vista cercana al escenario.</p>
+      <p class="meta">S/ 180.00</p>
+      <div class="spacer"></div>
+      <button class="btn" onclick="addToCart('VIP — Mesa numerada',180)">Comprar</button>
+    </div>
+
+    <!-- Zona 2: Zona Platinum -->
+    <div class="card" data-name="Platinum — Sillas numeradas" data-price="130">
+      <img class="thumb" src="https://th.bing.com/th/id/R.14c2efa10bda64d4db754aa841465ba1?rik=7dCF1ac%2ff3%2bx5Q&riu=http%3a%2f%2fcollectorsgalaxy.store%2fcdn%2fshop%2fcollections%2fplatinum_zone.jpg%3fv%3d1667601883&ehk=gc1MZOt8kUnfqDoFGoJBD7t3DCvNW7TyvCmiDmUFZr8%3d&risl=&pid=ImgRaw&r=0" alt="Platinum Sillas">
+      <h3>Zona Platinum — Sillas numeradas</h3>
+      <p>Sillas numeradas, acceso a barra exclusiva y baños premium.</p>
+      <p class="meta">S/ 130.00</p>
+      <div class="spacer"></div>
+      <button class="btn" onclick="addToCart('Platinum — Sillas numeradas',130)">Comprar</button>
+    </div>
+
+    <!-- Zona 3: Zona General -->
+    <div class="card" data-name="General — Entrada de pie" data-price="80">
+      <img class="thumb" src="https://tse1.mm.bing.net/th/id/OIP.zDkZxkTATTSQEKVDaQThtgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Zona General">
+      <h3>Zona General — Entrada de pie</h3>
+      <p>Zona amplia de pie con acceso a food trucks y barras.</p>
+      <p class="meta">S/ 80.00</p>
+      <div class="spacer"></div>
+      <button class="btn" onclick="addToCart('General — Entrada de pie',80)">Comprar</button>
+    </div>
+
+    <!-- Zona 4: Salsa Lovers -->
+    <div class="card" data-name="Salsa Lovers — Pista especial" data-price="220">
+      <img class="thumb" src="https://images.unsplash.com/photo-1511367461989-f85a21fda167?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a3a9ea3b2b4c5d6e7f8a9b0c1d2e3f4" alt="Salsa Lovers">
+      <h3>Salsa Lovers — Pista especial</h3>
+      <p>Zona con pista marcada, ideal para bailar; incluye pulsera conmemorativa.</p>
+      <p class="meta">S/ 220.00</p>
+      <div class="spacer"></div>
+      <button class="btn" onclick="addToCart('Salsa Lovers — Pista especial',220)">Comprar</button>
+    </div>
+
+    <!-- Zona 5: Box Premium -->
+    <div class="card" data-name="Box Premium — Mesa para 4" data-price="350">
+      <img class="thumb" src="https://tse3.mm.bing.net/th/id/OIP.a-gAcGciGsya-W9JzaubbwHaFK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Box Premium">
+      <h3>Box Premium — Mesa para 4</h3>
+      <p>Box privado para 4–6 personas con servicio de mozo y vista elevada.</p>
+      <p class="meta">S/ 350.00</p>
+      <div class="spacer"></div>
+      <button class="btn" onclick="addToCart('Box Premium — Mesa para 4',350)">Comprar</button>
+    </div>
+
+    <!-- Zona 6: Zona Económica -->
+    <div class="card" data-name="Económica — Entrada general" data-price="50">
+      <img class="thumb" src="https://tse4.mm.bing.net/th/id/OIP.Q9US6LlXS2-SkJT2TVJdxAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Zona Económica">
+      <h3>Zona Económica — Entrada general</h3>
+      <p>Área de pie, precio accesible para público general.</p>
+      <p class="meta">S/ 50.00</p>
+      <div class="spacer"></div>
+      <button class="btn" onclick="addToCart('Económica — Entrada general',50)">Comprar</button>
+    </div>
+
+  </div>
+
+  <!-- Carrito -->
+  <div id="carritoBox">
+    <h4>Tu carrito</h4>
+    <div class="cart-list" id="cartList">
+      <p>No hay boletos en el carrito.</p>
+    </div>
+    <div class="total" id="cartTotal"></div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn secondary" onclick="vaciarCarrito()">Vaciar carrito</button>
+      <button class="btn" onclick="confirmarCompra()">Confirmar compra</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // carrito guardado en localStorage bajo key "cart_noche_salsa"
+  const KEY = 'cart_noche_salsa';
+
+  function loadCart(){
+    return JSON.parse(localStorage.getItem(KEY) || '[]');
+  }
+
+  function saveCart(cart){
+    localStorage.setItem(KEY, JSON.stringify(cart));
+  }
+
+  function updateMini(){
+    const cart = loadCart();
+    const count = cart.length;
+    const total = cart.reduce((s,i)=>s + Number(i.precio),0);
+    document.getElementById('miniCount').textContent = count;
+    document.getElementById('miniTotal').textContent = total.toFixed(2);
+    // update carrito box
+    renderCart();
+  }
+
+  function addToCart(nombre, precio){
+    const cart = loadCart();
+    cart.push({nombre, precio});
+    saveCart(cart);
+    updateMini();
+    // pequeño feedback
+    const btn = event?.target;
+    if(btn){
+      btn.textContent = 'Agregado ✓';
+      setTimeout(()=>btn.textContent = 'Comprar',700);
+    }
+  }
+
+  function renderCart(){
+    const cart = loadCart();
+    const list = document.getElementById('cartList');
+    if(cart.length === 0){
+      list.innerHTML = '<p>No hay boletos en el carrito.</p>';
+      document.getElementById('cartTotal').textContent = '';
+      return;
+    }
+    let html = '';
+    let total = 0;
+    cart.forEach((it, idx)=>{
+      html += `<p>• ${it.nombre} — S/ ${Number(it.precio).toFixed(2)} <button style="float:right" onclick="removeItem(${idx})">Eliminar</button></p>`;
+      total += Number(it.precio);
+    });
+    list.innerHTML = html;
+    document.getElementById('cartTotal').textContent = 'Total: S/ ' + total.toFixed(2);
+  }
+
+  function removeItem(i){
+    const cart = loadCart();
+    cart.splice(i,1);
+    saveCart(cart);
+    updateMini();
+  }
+
+  function vaciarCarrito(){
+    if(!confirm('¿Vaciar el carrito?')) return;
+    saveCart([]);
+    updateMini();
+  }
+
+  function confirmarCompra(){
+    const cart = loadCart();
+    if(cart.length === 0){ alert('El carrito está vacío'); return; }
+    // Aquí iría la integración con pago. Por ahora simulamos.
+    const total = cart.reduce((s,i)=>s + Number(i.precio),0);
+    const ok = confirm(`Confirmar compra por S/ ${total.toFixed(2)} ?`);
+    if(!ok) return;
+    // simula creación de pedido
+    saveCart([]);
+    updateMini();
+    alert('Compra confirmada. ¡Gracias! Recibirás el e-ticket en tu correo (simulado).');
+  }
+
+  // inits
+  document.addEventListener('DOMContentLoaded', updateMini);
+</script>
+</body>
+</html>
